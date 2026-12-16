@@ -125,7 +125,7 @@ EOT
         alltrue([for item in v.default_retention_rule.life_cycle : (contains(["OperationalStore"], item.data_store_type))])
       )
     ])
-    error_message = "must be one of: OperationalStore"
+    error_message = "must be one of: \"OperationalStore\""
   }
   validation {
     condition = alltrue([
@@ -133,7 +133,7 @@ EOT
         v.retention_rule == null || alltrue([for item in v.retention_rule : (item.criteria.absolute_criteria == null || (contains(["AllBackup", "FirstOfDay", "FirstOfMonth", "FirstOfWeek", "FirstOfYear"], item.criteria.absolute_criteria)))])
       )
     ])
-    error_message = "must be one of: AllBackup, FirstOfDay, FirstOfMonth, FirstOfWeek, FirstOfYear"
+    error_message = "must be one of: \"AllBackup\", \"FirstOfDay\", \"FirstOfMonth\", \"FirstOfWeek\", \"FirstOfYear\""
   }
   validation {
     condition = alltrue([
@@ -141,7 +141,7 @@ EOT
         v.retention_rule == null || alltrue([for item in v.retention_rule : (item.criteria.weeks_of_month == null || (alltrue([for x in item.criteria.weeks_of_month : contains(["First", "Fourth", "Last", "Second", "Third"], x)])))])
       )
     ])
-    error_message = "must be one of: First, Fourth, Last, Second, Third"
+    error_message = "must be one of: \"First\", \"Fourth\", \"Last\", \"Second\", \"Third\""
   }
   validation {
     condition = alltrue([
@@ -149,7 +149,7 @@ EOT
         v.retention_rule == null || alltrue([for item in v.retention_rule : (alltrue([for item in item.life_cycle : (contains(["OperationalStore"], item.data_store_type))]))])
       )
     ])
-    error_message = "must be one of: OperationalStore"
+    error_message = "must be one of: \"OperationalStore\""
   }
   validation {
     condition = alltrue([
